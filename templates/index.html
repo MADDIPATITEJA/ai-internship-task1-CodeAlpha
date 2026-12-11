@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Language Translator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main class="container">
+    <h1>AI Language Translator</h1>
+    <p>Translate text between languages</p>
+
+    <div class="languages">
+        <div>
+            <label for="source">Source language</label>
+            <select id="source">
+                {% for name, code in languages.items() %}
+                <option value="{{ code }}" {% if code == 'en' %}selected{% endif %}>{{ name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <button id="swap" type="button" aria-label="Swap languages">⇄</button>
+        <div>
+            <label for="target">Target language</label>
+            <select id="target">
+                {% for name, code in languages.items() %}
+                <option value="{{ code }}" {% if code == 'te' %}selected{% endif %}>{{ name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+    </div>
+
+    <label for="inputText">Enter text</label>
+    <textarea id="inputText" placeholder="Type text to translate..."></textarea>
+    <button id="translateBtn" type="button">Translate</button>
+
+    <label for="outputText">Translated text</label>
+    <textarea id="outputText" placeholder="Translation appears here..." readonly></textarea>
+    <div class="actions">
+        <button id="copyBtn" type="button">Copy</button>
+        <button id="speakBtn" type="button">Listen</button>
+    </div>
+    <p id="status" role="status"></p>
+</main>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
